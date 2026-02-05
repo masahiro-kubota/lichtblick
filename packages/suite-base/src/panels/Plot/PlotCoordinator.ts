@@ -498,4 +498,30 @@ export class PlotCoordinator extends EventEmitter<PlotCoordinatorEventTypes> {
       return this.isDestroyed() || this.latestBlocks !== blocks;
     });
   }
+
+  /**
+   * 現在のX軸の表示範囲を取得
+   * 優先順位: interactionBounds > globalBounds > configBounds
+   */
+  public getXAxisRange(): { min: number; max: number } | undefined {
+    const min = this.interactionBounds?.x.min ?? this.globalBounds?.min ?? this.configBounds.x.min;
+    const max = this.interactionBounds?.x.max ?? this.globalBounds?.max ?? this.configBounds.x.max;
+    if (min != undefined && max != undefined) {
+      return { min, max };
+    }
+    return undefined;
+  }
+
+  /**
+   * 現在のY軸の表示範囲を取得
+   * 優先順位: interactionBounds > configBounds
+   */
+  public getYAxisRange(): { min: number; max: number } | undefined {
+    const min = this.interactionBounds?.y.min ?? this.configBounds.y.min;
+    const max = this.interactionBounds?.y.max ?? this.configBounds.y.max;
+    if (min != undefined && max != undefined) {
+      return { min, max };
+    }
+    return undefined;
+  }
 }

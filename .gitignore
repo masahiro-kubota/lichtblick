@@ -30,3 +30,9 @@ test-results/*
 .sonar_lock
 .scannerwork
 eslint-report.json
+
+# Local test files
+plot.py
+test.py
+related_repos/
+rosbag2_autoware_3mps/

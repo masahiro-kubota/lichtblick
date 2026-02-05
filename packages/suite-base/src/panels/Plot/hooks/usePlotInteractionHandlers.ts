@@ -21,6 +21,10 @@ import {
   UsePlotInteractionHandlersProps,
 } from "@lichtblick/suite-base/panels/Plot/types";
 import { downloadCSV } from "@lichtblick/suite-base/panels/Plot/utils/csv";
+import {
+  downloadPlotlyCode,
+  generatePlotlyCode,
+} from "@lichtblick/suite-base/panels/Plot/utils/plotly";
 import { PANEL_TITLE_CONFIG_KEY } from "@lichtblick/suite-base/util/layout";
 
 const selectSetGlobalBounds = (store: TimelineInteractionStateStore) => store.setGlobalBounds;
@@ -221,9 +225,28 @@ const usePlotInteractionHandlers = ({
           downloadCSV(customTitle ?? "plot_data", data, xAxisMode);
         },
       },
+      {
+        type: "item",
+        label: "Export as Plotly code",
+        onclick: async () => {
+          const data = await coordinator?.getCsvData();
+          if (!data || !isMounted()) {
+            return;
+          }
+
+          const code = generatePlotlyCode({
+            datasets: data,
+            config,
+            xAxisRange: coordinator?.getXAxisRange(),
+            yAxisRange: coordinator?.getYAxisRange(),
+            title: customTitle,
+          });
+          downloadPlotlyCode(customTitle ?? "plot", code);
+        },
+      },
     ];
     return items;
-  }, [coordinator, customTitle, isMounted, xAxisMode]);
+  }, [config, coordinator, customTitle, isMounted, xAxisMode]);
 
   return {
     onMouseMove,
